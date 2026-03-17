@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "alphagenome": {
+      "command": "docker",
+      "args": [
+        "run",
+        "--rm",
+        "-i",
+        "-e",
+        "ALPHAGENOME_API_KEY=YOUR_API_KEY",
+        "alphagenome-mcp:latest"
+      ]
+    }
+  }
+}

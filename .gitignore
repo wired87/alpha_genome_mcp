@@ -1,0 +1,22 @@
+# Environment (API keys)
+.env
+.env.local
+.env.*.local
+
+# Dependencies
+node_modules/
+.venv/
+
+# Build output
+alphagenome-mcp/build/
+
+# IDE
+.idea/
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log

@@ -1,0 +1,29 @@
+# AlphaGenome MCP Server - Docker Compose
+# Build: docker compose -f docker/docker-compose.yml build
+# Run stdio (Gemini): docker compose -f docker/docker-compose.yml run --rm alphagenome
+# Run HTTP (ChatGPT): docker compose -f docker/docker-compose.yml up -d mcp-proxy
+
+services:
+  # Stdio mode: for Gemini CLI (spawn via docker run -i)
+  alphagenome:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    image: alphagenome-mcp:latest
+    environment:
+      - ALPHAGENOME_API_KEY=${ALPHAGENOME_API_KEY}
+    stdin_open: true
+    tty: false
+
+  # HTTP mode: mcp-proxy exposes alphagenome-mcp over SSE for ChatGPT
+  mcp-proxy:
+    build:
+      context: ..
+      dockerfile: docker/mcp-proxy.Dockerfile
+    image: alphagenome-mcp-proxy:latest
+    ports:
+      - "8080:8080"
+    environment:
+      - ALPHAGENOME_API_KEY=${ALPHAGENOME_API_KEY}
+    profiles:
+      - chatgpt

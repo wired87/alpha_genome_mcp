@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "alphagenome": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@jolab/alphagenome-mcp@latest",
+        "--api-key",
+        "YOUR_API_KEY"
+      ],
+      "env": {
+        "ALPHAGENOME_API_KEY": "YOUR_API_KEY"
+      }
+    }
+  }
+}
