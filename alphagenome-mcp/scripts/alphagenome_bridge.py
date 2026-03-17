@@ -788,7 +788,7 @@ def main():
         # Extract action, API key, and parameters
         action = request.get('action')
         api_key = request.get('api_key')
-        params = request.get('params', {})
+        params = request.get('params') or {}
 
         if not api_key:
             raise ValueError("API key is required")
